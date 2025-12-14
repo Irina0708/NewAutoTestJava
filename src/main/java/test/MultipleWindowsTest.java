@@ -1,27 +1,33 @@
 package test;
 
+import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.WebDriverRunner;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WindowType;
 import org.testng.annotations.Test;
 
-import java.util.Set;
+import static com.codeborne.selenide.Selenide.switchTo;
 
-public class MultipleWindowsTest extends BaseTest{
+public class MultipleWindowsTest extends BaseTest {
+
+    WebDriver driver = WebDriverRunner.getWebDriver();
 
     @Test
-    public void multipleWindowsTest(){
+    public void multipleWindowsTest() {
 
-        String playGrHandle = getWebDriver().getWindowHandle();
-        getWebDriver().switchTo().newWindow(WindowType.TAB);
+        String playGrHandle = driver.getWindowHandle();
+        switchTo().newWindow(WindowType.TAB);
 
-        getWebDriver().get("https://google.com/");
+        Selenide.open("https://google.com/");
 
-        String googleHandle = getWebDriver().getWindowHandles().toString();
+        String googleHandle = driver.getWindowHandle();
 
-getWebDriver().switchTo().window(playGrHandle);
-homePage.redirectToSection("File Upload");
+// Переключаемся на окно по handle
+        switchTo().window(playGrHandle);
+        homePage.redirectToSection("File Upload");
 
 
-      //  getWebDriver().switchTo().window("File Upload"); - ненадежно
+        //  getWebDriver().switchTo().window("File Upload"); - ненадежно
         System.out.println("yeses");
     }
 }

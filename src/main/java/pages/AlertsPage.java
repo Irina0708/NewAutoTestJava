@@ -1,41 +1,35 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.interactions.Actions;
+import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.SelenideElement;
+
+import static com.codeborne.selenide.Selenide.$x;
 
 public class AlertsPage extends BasePage {
-    By promptButton = By.xpath("//button[@id = 'promptButton']");//объявление локатора
+    SelenideElement promptButton = $x("//button[@id = 'promptButton']");//объявление локатора
 
-
-    public void clickPromptButton(){
-        driver.findElement(promptButton).click();
+    public void clickPromptButton() {
+        promptButton.click();
 
     }
- // WebElements button = driver.findElement(promptButton)- тут вернули веб элемент
- // button.click()   - клик по веб элементу
- // то, что в комменте - тоже, что выше  driver.findElement(promptButton).click()
 
-
-    public void confirmAlert(){
-        driver.switchTo().alert().accept();
+    public void confirmAlert() {
+        Selenide.switchTo().alert().accept();
         //switchTo  отвечает за переключение между алертами, фреймами
 
     }
 
-    public void dismissAlert(){
-        driver.switchTo().alert().dismiss();
+    public void dismissAlert() {
+        Selenide.switchTo().alert().dismiss();
     }
 
-    public String getTextFromAlert(){
-        return  driver.switchTo().alert().getText();
+    public String getTextFromAlert() {
+        return Selenide.switchTo().alert().getText();
     }
 
-    public void setTextToAlert(String text){
-        driver.switchTo().alert().sendKeys(text);
+    public void setTextToAlert(String text) {
+        Selenide.switchTo().alert().sendKeys(text);
     }
 
-   public AlertsPage(WebDriver driver, Actions actions){
-        super(driver, actions);
-    }
+
 }

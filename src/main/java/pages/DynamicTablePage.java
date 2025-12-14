@@ -1,39 +1,30 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
+import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.SelenideElement;
 
-import java.util.List;
+import static com.codeborne.selenide.Selenide.$$x;
+import static com.codeborne.selenide.Selenide.$x;
 
-public class DynamicTablePage extends BasePage{
+public class DynamicTablePage extends BasePage {
 
-private By cpuValue = By.xpath("//p[@class='bg-warning']");
-private By columnHeaders = By.xpath("//span[@role='columnheader']");
-private By chromeRow = By.xpath("//span[text()='Chrome']/..");
-
-
-   public String getCpuValue(){
-       return driver.findElement(cpuValue).getText();
-   }
-
-   public List<WebElement> getHeader(){
-return driver.findElements(columnHeaders);
-   }
+    private SelenideElement cpuValue = $x("//p[@class='bg-warning']");
+    private ElementsCollection columnHeaders = $$x("//span[@role='columnheader']");
+    private SelenideElement chromeRow = $x("//span[text()='Chrome']/..");
 
 
-   public WebElement getChromeRow(){
-       return driver.findElement(chromeRow);
-   }
+    public String getCpuValue() {
+        return cpuValue.getText();
+    }
 
-
-    public DynamicTablePage(WebDriver driver, Actions actions){
-        super(driver, actions);
+    public ElementsCollection getHeader() {
+        return columnHeaders;
     }
 
 
-
+    public SelenideElement getChromeRow() {
+        return chromeRow;
+    }
 
 
 }

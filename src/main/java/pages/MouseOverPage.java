@@ -1,34 +1,31 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.interactions.Actions;
+import com.codeborne.selenide.SelenideElement;
 
-public class MouseOverPage extends BasePage{
-    private By clickMeButton = By.xpath("//div/a[text()='Click me']");
-    private By clickMeButtonCounter = By.xpath("//span[@id = 'clickCount']");
+import static com.codeborne.selenide.Selenide.$x;
 
-    public void hoverClickMeButton(){
-        actions.moveToElement(driver.findElement(clickMeButton)).perform();//
+public class MouseOverPage extends BasePage {
+    final private SelenideElement clickMeButton = $x("//div/a[text()='Click me']");
+    final private SelenideElement clickMeButtonCounter = $x("//span[@id = 'clickCount']");
+
+    public void hoverClickMeButton() {
+        clickMeButton.hover();
     }
 
-    public String getClickCount(){
-        return  driver.findElement(clickMeButtonCounter).getText();//вернет то, что между тегом
+    public String getClickCount() {
+        return clickMeButtonCounter.getText();//вернет то, что между тегом
 
     }
 
-    public void doubleClick(int clickCount){
+    public void doubleClick(int clickCount) {
         for (int i = 0; i < clickCount; i++) {
-            actions.doubleClick(driver.findElement(clickMeButton)).perform();
+            clickMeButton.doubleClick();
         }
     }
 
-    public String getClickMeAttribute(String attributeName){
-        return driver.findElement(clickMeButton).getAttribute(attributeName);
+    public String getClickMeAttribute(String attributeName) {
+        return clickMeButton.getAttribute(attributeName);
 
     }
 
-    public MouseOverPage(WebDriver driver, Actions actions){
-        super(driver, actions);  // super - вызов конструкторо родителя
-    }
 }

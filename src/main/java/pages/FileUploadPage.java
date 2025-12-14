@@ -1,42 +1,33 @@
 package pages;
 
-import org.openqa.selenium.*;
-import org.openqa.selenium.interactions.Actions;
+import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.SelenideElement;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class FileUploadPage extends BasePage{
+import static com.codeborne.selenide.Selenide.$x;
 
-    By uploadFileInput = By.xpath("//input[@id='browse']");
+public class FileUploadPage extends BasePage {
+
+    SelenideElement uploadFileInput = $x("//input[@id='browse']");
 
 
-    //Загрузить сразу 2 файла (или больше) одним sendKeys (важно: "\n")
-    public void uploadFiles(String path1, String path2){
-        driver.findElement(uploadFileInput).sendKeys(path1 + "\n" + path2);
+    //загрузить 2+ файла
+    public void uploadFiles(String... resourcePaths) {
+        uploadFileInput.uploadFromClasspath(resourcePaths);
     }
 
 
-// Загрузить сразу 2 файла (или больше) одним sendKeys (важно: "\n")
-    public List<String> getSelectedFileNames(){
-        WebElement input = driver.findElement(uploadFileInput);
+    // Получить имена выбранных файлов
 
-        Object result = ((JavascriptExecutor) driver).executeScript(
+    public List<String> getSelectedFileNames() {
+        Object res = Selenide.executeJavaScript(
                 "return Array.from(arguments[0].files).map(f => f.name);",
-                input
+                uploadFileInput
         );
-
-        List<String> names = new ArrayList<>();
-        List<?> list = (List<?>) result;
-        for (Object item : list) {
-            names.add(item.toString());
-        }
-        return names;
+        return (List<String>) res; // может подсветить warning, но это ок
     }
-
-    public FileUploadPage(WebDriver driver, Actions actions){
-        super(driver, actions);
-    }
-
 
 }
+
+

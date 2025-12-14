@@ -1,27 +1,23 @@
 package test;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.BasePage;
 
-import javax.imageio.IIOException;
-import java.io.IOException;
+import static com.codeborne.selenide.Selenide.open;
 
 public class MouseOverTest extends BaseTest {
 
     @Test
-    public void mouseTest(){
-        getWebDriver().get(runProperties.getProperty("baseUrl"));
+    public void mouseTest() {
+        open(runProperties.getProperty("baseUrl"));
         homePage.redirectToSection("Mouse Over");
 
         String titleBefore = mouseOverPage.getClickMeAttribute("title");
-       // WebElement clickmeB= getWebDriver().findElement(By.xpath("//div/a[text()= 'Click me']"));
+        // WebElement clickmeB= getWebDriver().findElement(By.xpath("//div/a[text()= 'Click me']"));
         mouseOverPage.hoverClickMeButton();
         //String titleBeforeTEST = clickmeB.getAttribute("title");
         String titleAfter = mouseOverPage.getClickMeAttribute("title");
-       // int actualClickCount = Integer.valueOf(mouseOverPage.getClickCount());
+        // int actualClickCount = Integer.valueOf(mouseOverPage.getClickCount());
 
         Assert.assertNotEquals(titleBefore, titleAfter);
 
@@ -30,7 +26,7 @@ public class MouseOverTest extends BaseTest {
         mouseOverPage.doubleClick(clickCount);
         int actualClickCount = Integer.valueOf(mouseOverPage.getClickCount());
 
-        Assert.assertTrue(actualClickCount == clickCount * 2 );
-        System.out.println( titleBefore + " " + " " + titleAfter);
+        Assert.assertTrue(actualClickCount == clickCount * 2);
+        System.out.println(titleBefore + " " + " " + titleAfter);
     }
 }

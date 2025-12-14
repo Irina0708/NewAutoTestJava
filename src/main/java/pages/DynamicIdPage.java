@@ -1,16 +1,12 @@
 package pages;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.FindBy;
+import com.codeborne.selenide.SelenideElement;
 
-public class DynamicIdPage extends BasePage{
+import static com.codeborne.selenide.Selenide.$x;
 
-   @FindBy(xpath = "//button[@class = 'btn btn-primary']")
-    public WebElement dynamicIdButton;
+public class DynamicIdPage extends BasePage {
 
-  public DynamicIdPage (WebDriver driver, Actions actions){
-        super(driver, actions);
-    }
+    public SelenideElement dynamicIdButton = $x("//button[@class = 'btn btn-primary']");
+
+
 }

@@ -1,59 +1,60 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
+import com.codeborne.selenide.SelenideElement;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
+import static com.codeborne.selenide.Selenide.$x;
+import static com.codeborne.selenide.Selenide.switchTo;
+
 public class AlertsHomeTaskPage extends BasePage {
 
-    By confirmButton = By.xpath("//button[@id = 'confirmButton']");
+    SelenideElement confirmButton = $x("//button[@id = 'confirmButton']");
 
+    //Нажать на кнопку Confirm
     public void clickConfirmButton() {
-        driver.findElement(confirmButton).click();
+        confirmButton.click();
     }
 
-
+    // Принять первый alert (OK)
     public void confirmOkAlertForButtonConfirm() {
-        waitForAlert().accept();
+        switchTo().alert().accept();
     }
 
+
+    // Отклонить первый alert (Cancel)
     public void dismissDeclineAlertForConfirmButton() {
-        waitForAlert().dismiss();
+        switchTo().alert().dismiss(); // Отклонить alert
     }
 
 
-    /** Закрыть второй алерт с OK */
-    public void closeSecondAlert(){
+    /**
+     * Закрыть второй алерт с OK
+     */
+    public void closeSecondAlert() {
         waitForAlert().accept();
     }
 
-    /**Ветвление по реальному дню недели */
-    public void handleConfirmDependingOnToday(){
-        clickConfirmButton(); //Жмём кнопку Confirm — она вызывает первый confirm-alert (с OK/Cancel)
+    /**
+     * Ветвление по реальному дню недели
+     */
+    public void handleConfirmDependingOnToday() {
+        clickConfirmButton(); // Жмём кнопку Confirm — она вызывает первый confirm-alert (с OK/Cancel)
 
-               boolean isFriday = LocalDate.now().getDayOfWeek() == DayOfWeek.FRIDAY;
-        if (isFriday){
-            confirmOkAlertForButtonConfirm(); //OK в первом confirm-alert
-            }else {
-            dismissDeclineAlertForConfirmButton(); //Cancel в первом confirm-alert
-
+        boolean isFriday = LocalDate.now().getDayOfWeek() == DayOfWeek.FRIDAY;
+        if (isFriday) {
+            confirmOkAlertForButtonConfirm(); // OK в первом confirm-alert
+        } else {
+            dismissDeclineAlertForConfirmButton(); // Cancel в первом confirm-alert
         }
-        //после этого всегда появляется второй alert с кнопкой OK
+        // После этого всегда появляется второй alert с кнопкой OK
         closeSecondAlert();
-
     }
 
-
-    public String getAlertText() { //метод для получения текста алерта
-        return waitForAlert().getText();
+    // Метод для получения текста алерта
+    public String getAlertText() {
+        return switchTo().alert().getText(); // Получаем текст из алерта
     }
 
-
-   public AlertsHomeTaskPage(WebDriver driver, Actions actions){
-        super(driver, actions);
-    }
 }
