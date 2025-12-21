@@ -1,15 +1,24 @@
 package test;
 
 
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeSuite;
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.WebDriverRunner;
+import io.qameta.allure.Allure;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.example.listeners.TestListener;
+import org.openqa.selenium.OutputType;
+import org.testng.annotations.*;
 import pages.*;
 
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
 import static com.codeborne.selenide.Selenide.open;
+import static com.codeborne.selenide.Selenide.sleep;
 
 /**
  * логика
@@ -17,8 +26,10 @@ import static com.codeborne.selenide.Selenide.open;
  * и методы, которые могут быть общими для всех страниц
  */
 
+
+@Listeners(TestListener.class)
 public abstract class BaseTest {
-    protected Properties runProperties;
+    protected static Properties runProperties;
     protected HomePage homePage = new HomePage();
     protected MouseOverPage mouseOverPage = new MouseOverPage();
     protected AlertsPage alertsPage = new AlertsPage();
@@ -27,18 +38,44 @@ public abstract class BaseTest {
     protected FileUploadPage fileUploadPage = new FileUploadPage();
     protected DynamicTablePage dynamicTable = new DynamicTablePage();
     protected DynamicIdPage dynamicIdPage = new DynamicIdPage();
+    protected AjaxPage ajaxPage = new AjaxPage();
+    protected SampleAppPage sampleAppPage = new SampleAppPage();
 
 
+
+
+    public static Properties getRunProperties() {
+        return runProperties;
+    }
 
 
 //    private static WebDriver driver;
 //    private static Actions actions;
 
+
     //перед каждым тестовым классом открывать базовую страницу
-    @BeforeClass
+    @BeforeClass(alwaysRun = true)
     public void openBasePage() {
         open(runProperties.getProperty("baseUrl"));
+
+
+    Selenide.open(runProperties.getProperty("baseUrl"));
+        WebDriverRunner.getWebDriver().manage().window().maximize();
     }
+
+
+
+
+
+    public static void getScreenshot() {
+        byte[] bytes = Selenide.screenshot(OutputType.BYTES);
+        if (bytes != null) {
+            Allure.addAttachment("Screen", "image/png", new ByteArrayInputStream(bytes), ".png");
+        } else {
+            System.out.println("не удалось сделать скрин");
+        }
+    }
+
 
 //
 //    //Зачем: закрыть браузер после каждого теста.
@@ -60,8 +97,9 @@ public abstract class BaseTest {
 //        driver.quit();
 //    }
 //
-////Зачем: создать ChromeDriver один раз, если его ещё нет.
-////Результат: любой тест может получить драйвер и работать в браузере.
+
+    /// /Зачем: создать ChromeDriver один раз, если его ещё нет.
+    /// /Результат: любой тест может получить драйвер и работать в браузере.
 //         public static WebDriver getWebDriver(){
 //        if (driver == null) {
 //            WebDriverManager.chromedriver().setup();
@@ -83,18 +121,30 @@ public abstract class BaseTest {
 //
 //один раз перед запуском всей “сьюты” тестов мы читаем конфиг (например baseUrl).
 //Результат: runProperties.getProperty("baseUrl") начинает работать.
-    @BeforeSuite
+    @BeforeSuite(alwaysRun = true)
     public void setProperties() throws IOException {
         runProperties = new Properties();
-        FileInputStream fis = new FileInputStream("src/main/resources/properties.properties");
-        runProperties.load(fis);
-        fis.close();
-            }
+        try (FileInputStream fis = new FileInputStream("src/main/resources/run.properties")) {
+            runProperties.load(fis);
+            fis.close();
+        }
+
+        // ✅ тут задаём таймаут Selenide (в мс)
+        Configuration.timeout = 16000; // 15 секунд
 
 //
 //            public void switchToLastOpenTab(){
 //                 List<String> handles = driver.getWindowHandles().stream().toList();
 //                driver.switchTo().window(handles.get(handles.size() - 1));
 //            }
+    }
+
+
+   @AfterMethod(alwaysRun = true)
+public void pauseAfterEachTest() {
+    sleep(2000); // 2 секунды
+}
+
+
 }
 

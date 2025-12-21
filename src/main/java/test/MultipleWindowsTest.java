@@ -10,11 +10,11 @@ import static com.codeborne.selenide.Selenide.switchTo;
 
 public class MultipleWindowsTest extends BaseTest {
 
-    WebDriver driver = WebDriverRunner.getWebDriver();
+
 
     @Test
     public void multipleWindowsTest() {
-
+        WebDriver driver = WebDriverRunner.getWebDriver();
         String playGrHandle = driver.getWindowHandle();
         switchTo().newWindow(WindowType.TAB);
 

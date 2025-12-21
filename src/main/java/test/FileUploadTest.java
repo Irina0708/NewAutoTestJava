@@ -14,11 +14,13 @@ public class FileUploadTest extends BaseTest {
     @Test
     public void uploadTest() {
         homePage.redirectToSection("File Upload");
-
         switchTo().frame(0);
+
+
         File file = new File("src/main/resources/FileToUpload.txt");
         File fileNew = new File("src/main/resources/MyFileUpload.txt");
-        fileUploadPage.uploadFiles(file.getAbsolutePath(), fileNew.getAbsolutePath());
+
+        fileUploadPage.uploadFiles("FileToUpload.txt", "MyFileUpload.txt");
 
         System.out.println("я загрузился");
 
@@ -40,11 +42,11 @@ public class FileUploadTest extends BaseTest {
 
         System.out.println("я загрузился");
 
-        FileUploadPage page = new FileUploadPage();
-        page.uploadFiles(
-                "files/file1.png",
-                "files/file2.pdf"
-        );
+//        FileUploadPage page = new FileUploadPage();
+//        page.uploadFiles(
+//                "files/file1.png",
+//                "files/file2.pdf"
+//        );
 
     }
 
